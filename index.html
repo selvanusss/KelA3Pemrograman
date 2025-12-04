@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morse Voltase - Master Class</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <div id="welcome-overlay" class="welcome-overlay">
+        <div class="welcome-content">
+            <h1 class="animate-title">MORSE<span style="color:#ffcc00">VOLT</span></h1>
+            <p class="subtitle">Kuasai Sandi. Kendalikan Frekuensi.</p>
+            
+            <div class="mode-selection">
+                <div class="mode-card" onclick="enterApp('learn')">
+                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Zona Latihan</h3>
+                    <p>Mainkan kuis & pelajari kamus visual.</p>
+                </div>
+                <div class="mode-card" onclick="enterApp('chat')">
+                    <div class="card-icon"><i class="fas fa-satellite-dish"></i></div>
+                    <h3>Translator</h3>
+                    <p>Terjemahkan pesan teks & suara.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="main-app">
+        
+        <nav class="sidebar">
+            <div class="logo-small">MV</div>
+            <button class="nav-button" id="btn-nav-chat" onclick="switchScreen('chat-screen')">
+                <i class="fas fa-comment-alt"></i>
+            </button>
+            <button class="nav-button" id="btn-nav-learn" onclick="switchScreen('learn-screen')">
+                <i class="fas fa-gamepad"></i>
+            </button>
+            <div class="spacer"></div>
+            <button class="nav-button exit-btn" onclick="location.reload()">
+                <i class="fas fa-power-off"></i>
+            </button>
+        </nav>
+
+        <div class="main-content">
+            
+            <div id="chat-screen" class="screen">
+                <header class="screen-header">
+                    <h2>Terminal Komunikasi 📡</h2>
+                </header>
+                
+                <div class="chat-window">
+                    <div id="chat-container" class="chat-container"></div>
+                </div>
+                
+                <div class="input-area">
+                    <input type="text" id="chat-input" placeholder="Ketik pesan... (Tips: Tekan ',' untuk Titik dan '.' untuk Strip)">
+                    <button id="mic-button" title="Aktifkan Suara"><i class="fas fa-microphone"></i></button> 
+                    <button id="send-button" title="Kirim Sinyal"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+
+            <div id="learn-screen" class="screen">
+                <header class="screen-header">
+                    <h2>Training Ground 🎯</h2>
+                    <div class="score-board">
+                        <span>Score: <b id="score-val" style="color:#00ff9d">0</b></span>
+                        <span>Streak: <b id="streak-val" style="color:#ffcc00">🔥 0</b></span>
+                    </div>
+                </header>
+                
+                <div class="learning-area">
+                    <div class="section-card quiz-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-bolt"></i> Decode The Signal</h3>
+                        </div>
+                        <div class="quiz-box">
+                            <p id="quiz-question">SIAP?</p>
+                            <input type="text" id="quiz-answer" placeholder="Jawab di sini..." autocomplete="off">
+                            <button id="quiz-submit-btn">KIRIM JAWABAN</button>
+                            <p id="quiz-feedback"></p>
+                        </div>
+                    </div>
+
+                    <div class="section-card dictionary-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-book"></i> Kamus Visual & Audio</h3>
+                        </div>
+                        <p class="dict-hint">Klik kartu untuk mendengar suaranya.</p>
+                        <div class="dict-tabs">
+                            <button class="dict-tab active" onclick="filterDict('all', event)">Semua</button>
+                            <button class="dict-tab" onclick="filterDict('letters', event)">Huruf</button>
+                            <button class="dict-tab" onclick="filterDict('numbers', event)">Angka</button>
+                        </div>
+                        <div id="morse-dictionary" class="dictionary-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script> 
+</body>
+</html>
